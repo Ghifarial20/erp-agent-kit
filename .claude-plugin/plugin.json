@@ -1,0 +1,23 @@
+{
+  "name": "erp-agent-kit",
+  "version": "0.13.1",
+  "description": "Tim AI stack-agnostic untuk development, security, testing, dan deployment aplikasi ERP (Node/TS, Laravel, Django/FastAPI, Go, Spring Boot, .NET; React/Vue/Angular/Svelte/server-rendered): 7 subagent dengan memori per agent, alur grill-me → plan → persetujuan, change control (CR) untuk permintaan di luar BRD/PRD/desain, PRD lintas sesi, mode tim opsional (agent teams), workspace multi-repo (frontend & backend terpisah), profil stack, penegak struktur file, penghemat token (output diringkas, peta kode, ukuran plan, laporan penggunaan), workflow fitur, konvensi database, checklist keamanan, dan hook pengaman.",
+  "author": {
+    "name": "ERP Team"
+  },
+  "license": "MIT",
+  "keywords": [
+    "erp",
+    "agents",
+    "subagents",
+    "stack-agnostic",
+    "laravel",
+    "django",
+    "nestjs",
+    "spring-boot",
+    "dotnet",
+    "go",
+    "postgresql",
+    "indonesia"
+  ]
+}

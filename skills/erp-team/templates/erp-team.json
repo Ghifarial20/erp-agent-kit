@@ -1,0 +1,59 @@
+{
+  "$comment": "Manifest mode tim. Ditulis lead dari plan yang disetujui; ditegakkan hook team-guard selama status = aktif.",
+  "status": "aktif",
+  "plan": "docs/plans/2026-12-12-purchase-order.md",
+  "started": "2026-12-12",
+  "baseRef": "<sha dari `git rev-parse HEAD` saat tim dimulai>",
+  "leadOwns": [
+    ".claude/erp-team.json",
+    "docs/plans/**",
+    "docs/prd/**",
+    "docs/CODEMAP.md",
+    "contracts/**",
+    "packages/shared/**"
+  ],
+  "teammates": [
+    {
+      "name": "db",
+      "agentType": "database-architect",
+      "owns": [
+        "database/migrations/*",
+        "database/seeders/**",
+        "database/factories/**",
+        "docs/design/purchasing/**"
+      ]
+    },
+    {
+      "name": "backend",
+      "agentType": "backend-engineer",
+      "owns": [
+        "app/Domain/Purchasing/**",
+        "app/Http/Controllers/Purchasing/**",
+        "app/Http/Requests/Purchasing/**",
+        "routes/purchasing.php",
+        "tests/Unit/Purchasing/**"
+      ]
+    },
+    {
+      "name": "frontend",
+      "agentType": "frontend-engineer",
+      "owns": [
+        "resources/js/Pages/Purchasing/**",
+        "resources/js/features/purchasing/**"
+      ]
+    },
+    {
+      "name": "qa",
+      "agentType": "qa-engineer",
+      "owns": [
+        "tests/Feature/Purchasing/**",
+        "e2e/purchasing/**"
+      ]
+    },
+    {
+      "name": "reviewer",
+      "agentType": "code-reviewer",
+      "owns": []
+    }
+  ]
+}

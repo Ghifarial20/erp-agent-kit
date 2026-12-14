@@ -1,0 +1,60 @@
+{
+  "$comment": "Contoh aturan struktur untuk go. Salin ke .claude/erp-structure.json lalu sesuaikan.",
+  "allowed": [
+    "*.md",
+    "*.json",
+    "*.yml",
+    "*.yaml",
+    "*.toml",
+    "*.lock",
+    "*.config.*",
+    ".*",
+    "Dockerfile*",
+    "Makefile",
+    "justfile",
+    "docs/**",
+    ".github/**",
+    ".claude/**",
+    "scripts/**",
+    "docker/**",
+    "go.mod",
+    "go.sum",
+    "sqlc.yaml",
+    ".golangci.yml",
+    "cmd/*/**",
+    "internal/core/**",
+    "internal/platform/**",
+    "internal/*/**",
+    "db/migrations/*",
+    "db/queries/**",
+    "db/sqlc/**",
+    "contracts/**",
+    "api/**"
+  ],
+  "forbidden": [
+    {
+      "pattern": "*.go",
+      "reason": "tidak ada kode Go di root; entrypoint di cmd/<app>/main.go, kode di internal/<modul>/"
+    },
+    {
+      "pattern": "pkg/**",
+      "reason": "kode aplikasi ERP di internal/, bukan pkg/ (tidak untuk diimpor pihak luar)"
+    }
+  ],
+  "ignore": [
+    ".git/**",
+    "node_modules/**",
+    "**/node_modules/**",
+    "vendor/**",
+    ".venv/**",
+    "**/__pycache__/**",
+    "dist/**",
+    "build/**",
+    "**/bin/**",
+    "**/obj/**",
+    "target/**",
+    ".next/**",
+    ".nuxt/**",
+    "coverage/**"
+  ]
+}

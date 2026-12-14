@@ -1,0 +1,76 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Uji (Linux, Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Uji hook dan CLI
+        run: npm test
+      - name: Uji pemasangan dari repo (template + doctor)
+        run: |
+          node cli/erp-kit.mjs template "$RUNNER_TEMP/erp"
+          node cli/erp-kit.mjs doctor "$RUNNER_TEMP/erp"
+
+  validate-plugin:
+    name: Validasi plugin (Claude Code CLI)
+    runs-on: ubuntu-latest
+    # Struktur plugin juga diuji di job "test"; langkah ini memakai validator resmi bila CLI bisa berjalan tanpa login.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code@latest
+      - run: claude plugin validate .
+
+  windows:
+    name: Uji Windows (informasi)
+    runs-on: windows-latest
+    # Hook memakai Bash (Git Bash). Job ini memberi informasi kompatibilitas Windows tanpa menggagalkan rilis.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+  release:
+    name: Rilis
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pastikan tag sama dengan versi package.json
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VER="$(node -p "require('./package.json').version")"
+          test "$TAG" = "$VER" || { echo "Tag v$TAG tidak sama dengan versi package.json $VER"; exit 1; }
+      - name: Buat GitHub Release dari CHANGELOG
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          awk -v v="$VER" '$0 ~ "^## \\[" v "\\]" {p=1; next} /^## \[/ {p=0} p' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" --title "erp-agent-kit $VER" --notes-file notes.md

@@ -1,0 +1,16 @@
+{
+  "name": "erp-agent-kit",
+  "owner": {
+    "name": "ERP Team"
+  },
+  "plugins": [
+    {
+      "name": "erp-agent-kit",
+      "source": "./",
+      "description": "Subagent development, security, testing, dan deployment untuk aplikasi ERP"
+    }
+  ],
+  "metadata": {
+    "description": "Tim subagent ERP: development, security, testing, deployment"
+  }
+}

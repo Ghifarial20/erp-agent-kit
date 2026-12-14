@@ -1,0 +1,18 @@
+{
+  "$comment": "Workspace multi-repo ERP. Claude Code dibuka di folder ini (lead). Dibaca hook dan skill erp-agent-kit.",
+  "repos": [
+    {
+      "path": "erp-backend",
+      "role": "backend",
+      "remote": "git@github.com:Ghifarial20/erp-backend.git",
+      "contract": "contracts/openapi.yaml"
+    },
+    {
+      "path": "erp-frontend",
+      "role": "frontend",
+      "remote": "git@github.com:Ghifarial20/erp-frontend.git",
+      "generateClient": "pnpm api:generate"
+    }
+  ],
+  "releaseOrder": ["erp-backend", "erp-frontend"]
+}

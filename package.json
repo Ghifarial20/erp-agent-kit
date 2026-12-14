@@ -1,0 +1,18 @@
+{
+  "name": "erp-agent-kit",
+  "version": "0.13.1",
+  "description": "Tim AI Claude Code untuk development, security, testing, dan deployment aplikasi ERP. Dapat dipasang sebagai plugin atau disalin ke project dengan erp-kit.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "erp-kit": "cli/erp-kit.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "doctor": "node cli/erp-kit.mjs doctor ."
+  },
+  "license": "MIT"
+}

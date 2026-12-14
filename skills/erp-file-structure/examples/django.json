@@ -1,0 +1,61 @@
+{
+  "$comment": "Contoh aturan struktur untuk django. Salin ke .claude/erp-structure.json lalu sesuaikan.",
+  "allowed": [
+    "*.md",
+    "*.json",
+    "*.yml",
+    "*.yaml",
+    "*.toml",
+    "*.lock",
+    "*.config.*",
+    ".*",
+    "Dockerfile*",
+    "Makefile",
+    "justfile",
+    "docs/**",
+    ".github/**",
+    ".claude/**",
+    "scripts/**",
+    "docker/**",
+    "manage.py",
+    "pyproject.toml",
+    "requirements*.txt",
+    "uv.lock",
+    "pytest.ini",
+    "conftest.py",
+    "config/**",
+    "apps/*/**",
+    "templates/**",
+    "static/**",
+    "locale/**",
+    "tests/**"
+  ],
+  "forbidden": [
+    {
+      "pattern": "apps/*/views.py",
+      "reason": "API diletakkan di apps/<modul>/api/views.py; logika bisnis di services.py"
+    },
+    {
+      "pattern": "*.py",
+      "reason": "kode Python di root hanya manage.py/conftest.py; letakkan di config/ atau apps/<modul>/"
+    }
+  ],
+  "ignore": [
+    "manage.py",
+    "conftest.py",
+    ".git/**",
+    "node_modules/**",
+    "**/node_modules/**",
+    "vendor/**",
+    ".venv/**",
+    "**/__pycache__/**",
+    "dist/**",
+    "build/**",
+    "**/bin/**",
+    "**/obj/**",
+    "target/**",
+    ".next/**",
+    ".nuxt/**",
+    "coverage/**"
+  ]
+}

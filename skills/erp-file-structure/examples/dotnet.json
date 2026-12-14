@@ -1,0 +1,54 @@
+{
+  "$comment": "Contoh aturan struktur untuk dotnet. Salin ke .claude/erp-structure.json lalu sesuaikan.",
+  "allowed": [
+    "*.md",
+    "*.json",
+    "*.yml",
+    "*.yaml",
+    "*.toml",
+    "*.lock",
+    "*.config.*",
+    ".*",
+    "Dockerfile*",
+    "Makefile",
+    "justfile",
+    "docs/**",
+    ".github/**",
+    ".claude/**",
+    "scripts/**",
+    "docker/**",
+    "*.sln",
+    "*.slnx",
+    "Directory.*.props",
+    "Directory.*.targets",
+    "global.json",
+    "nuget.config",
+    "src/Erp.Api/**",
+    "src/Erp.Core/**",
+    "src/Modules/*/**",
+    "tests/**",
+    "contracts/**"
+  ],
+  "forbidden": [
+    {
+      "pattern": "src/*.cs",
+      "reason": "kode berada di dalam project: src/Erp.Api, src/Erp.Core, atau src/Modules/<Modul>/"
+    }
+  ],
+  "ignore": [
+    ".git/**",
+    "node_modules/**",
+    "**/node_modules/**",
+    "vendor/**",
+    ".venv/**",
+    "**/__pycache__/**",
+    "dist/**",
+    "build/**",
+    "**/bin/**",
+    "**/obj/**",
+    "target/**",
+    ".next/**",
+    ".nuxt/**",
+    "coverage/**"
+  ]
+}

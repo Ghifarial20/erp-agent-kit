@@ -1,0 +1,51 @@
+{
+  "$comment": "Contoh aturan struktur untuk fastapi. Salin ke .claude/erp-structure.json lalu sesuaikan.",
+  "allowed": [
+    "*.md",
+    "*.json",
+    "*.yml",
+    "*.yaml",
+    "*.toml",
+    "*.lock",
+    "*.config.*",
+    ".*",
+    "Dockerfile*",
+    "Makefile",
+    "justfile",
+    "docs/**",
+    ".github/**",
+    ".claude/**",
+    "scripts/**",
+    "docker/**",
+    "pyproject.toml",
+    "uv.lock",
+    "alembic.ini",
+    "app/main.py",
+    "app/core/**",
+    "app/modules/*/**",
+    "alembic/**",
+    "tests/**"
+  ],
+  "forbidden": [
+    {
+      "pattern": "app/*.py",
+      "reason": "hanya app/main.py di root app/; modul di app/modules/<modul>/"
+    }
+  ],
+  "ignore": [
+    ".git/**",
+    "node_modules/**",
+    "**/node_modules/**",
+    "vendor/**",
+    ".venv/**",
+    "**/__pycache__/**",
+    "dist/**",
+    "build/**",
+    "**/bin/**",
+    "**/obj/**",
+    "target/**",
+    ".next/**",
+    ".nuxt/**",
+    "coverage/**"
+  ]
+}

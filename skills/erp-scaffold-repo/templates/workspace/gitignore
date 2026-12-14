@@ -1,0 +1,6 @@
+# Repo kode di-clone di dalam workspace tetapi dilacak di repo masing-masing
+/erp-backend/
+/erp-frontend/
+
+# Log penggunaan token dari erp-agent-kit
+.claude/erp-usage.jsonl

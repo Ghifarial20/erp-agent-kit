@@ -1,0 +1,59 @@
+{
+  "$comment": "Contoh aturan struktur untuk spring. Salin ke .claude/erp-structure.json lalu sesuaikan.",
+  "allowed": [
+    "*.md",
+    "*.json",
+    "*.yml",
+    "*.yaml",
+    "*.toml",
+    "*.lock",
+    "*.config.*",
+    ".*",
+    "Dockerfile*",
+    "Makefile",
+    "justfile",
+    "docs/**",
+    ".github/**",
+    ".claude/**",
+    "scripts/**",
+    "docker/**",
+    "pom.xml",
+    "mvnw*",
+    ".mvn/**",
+    "build.gradle*",
+    "settings.gradle*",
+    "gradlew*",
+    "gradle/**",
+    "src/main/java/**",
+    "src/main/kotlin/**",
+    "src/main/resources/**",
+    "src/test/**",
+    "contracts/**"
+  ],
+  "forbidden": [
+    {
+      "pattern": "src/main/java/**/controller/**",
+      "reason": "kelompokkan per modul: <modul>/api/ — bukan folder controller global"
+    },
+    {
+      "pattern": "src/main/java/**/service/**",
+      "reason": "kelompokkan per modul: <modul>/application/ — bukan folder service global"
+    }
+  ],
+  "ignore": [
+    ".git/**",
+    "node_modules/**",
+    "**/node_modules/**",
+    "vendor/**",
+    ".venv/**",
+    "**/__pycache__/**",
+    "dist/**",
+    "build/**",
+    "**/bin/**",
+    "**/obj/**",
+    "target/**",
+    ".next/**",
+    ".nuxt/**",
+    "coverage/**"
+  ]
+}

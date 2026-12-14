@@ -1,0 +1,69 @@
+{
+  "$comment": "Contoh aturan struktur untuk node-monorepo. Salin ke .claude/erp-structure.json lalu sesuaikan.",
+  "allowed": [
+    "*.md",
+    "*.json",
+    "*.yml",
+    "*.yaml",
+    "*.toml",
+    "*.lock",
+    "*.config.*",
+    ".*",
+    "Dockerfile*",
+    "Makefile",
+    "justfile",
+    "docs/**",
+    ".github/**",
+    ".claude/**",
+    "scripts/**",
+    "docker/**",
+    "apps/api/*",
+    "apps/api/src/*.ts",
+    "apps/api/src/core/**",
+    "apps/api/src/common/**",
+    "apps/api/src/modules/*/**",
+    "apps/api/test/**",
+    "apps/web/*",
+    "apps/web/app/**",
+    "apps/web/features/*/**",
+    "apps/web/components/**",
+    "apps/web/lib/**",
+    "apps/web/public/**",
+    "apps/web/e2e/**",
+    "packages/*/*",
+    "packages/*/src/**",
+    "packages/db/prisma/**",
+    "packages/db/drizzle/**",
+    "packages/db/seed/**",
+    "contracts/**"
+  ],
+  "forbidden": [
+    {
+      "pattern": "apps/api/src/modules/*.ts",
+      "reason": "kode modul harus di folder modulnya: apps/api/src/modules/<modul>/..."
+    },
+    {
+      "pattern": "**/*.d.ts.bak",
+      "reason": "file cadangan tidak boleh di repo"
+    }
+  ],
+  "generated": [
+    "apps/web/**/api/generated/**"
+  ],
+  "ignore": [
+    ".git/**",
+    "node_modules/**",
+    "**/node_modules/**",
+    "vendor/**",
+    ".venv/**",
+    "**/__pycache__/**",
+    "dist/**",
+    "build/**",
+    "**/bin/**",
+    "**/obj/**",
+    "target/**",
+    ".next/**",
+    ".nuxt/**",
+    "coverage/**"
+  ]
+}
